@@ -1,45 +1,57 @@
-# Quorum Development Guide
+# Quorum — Development Guide
 
-## Local Setup
-
-To run the entire platform (Frontend + Backend) locally, simply use the `run.sh` script in the root directory:
+## Quick Start
 
 ```bash
 ./run.sh
 ```
 
-This script will:
-1. Initialize the Python virtual environment if it doesn't exist.
-2. Install backend dependencies.
-3. Start the FastAPI server at `http://localhost:8000`.
-4. Install frontend dependencies if needed.
-5. Start the Next.js development server at `http://localhost:3000`.
+Starts both backend (`:8000`) and frontend (`:3000`). Logs:
+- `tail -f backend.log`
+- `tail -f frontend.log`
 
-### Troubleshooting
+## Manual
 
-- **Backend Logs**: `tail -f backend.log`
-- **Frontend Logs**: `tail -f frontend.log`
-- **Port Conflicts**: Ensure ports 8000 and 3000 are available.
+**Backend:**
+```bash
+cd backend
+python3 -m venv venv && source venv/bin/activate
+pip install -e ".[dev]"
+uvicorn app.main:app --reload --port 8000
+```
 
-## Backend Architecture
+**Frontend:**
+```bash
+npm install
+npm run dev
+```
 
-The backend is built with **FastAPI** and **SQLAlchemy**.
-- **Database**: SQLite (default for dev: `backend/quorum.db`).
-- **AI Agents**: Located in `backend/app/intelligence/agents/`.
-- **API Routes**: Located in `backend/app/api/routers/`.
-- **Env Template**: `backend/.env.example` (production-safe baseline).
+## Debug
 
-## Frontend Architecture
+| Endpoint | Purpose |
+|----------|---------|
+| `http://localhost:3000` | Next.js frontend |
+| `http://localhost:8000/docs` | Swagger API docs |
+| `http://localhost:8000/health` | Backend health check |
 
-The frontend is built with **Next.js 14** (App Router) and **TanStack Query**.
-- **Styles**: Vanilla CSS + Tailwind for utility.
-- **Design System**: Glassmorphism, dark-mode first, premium aesthetics.
-- **Components**: Framer Motion for animations.
+## Environment
 
-## Key Workflows
+Copy `backend/.env.example` (if exists) or create `backend/.env`:
+```
+APP_ENV=development
+SECRET_KEY=dev-secret-change-me-in-production-32chars!!
+DATABASE_URL=sqlite+aiosqlite:///./quorum.db
+```
 
-1. **Create Meeting**: `/meetings/new`
-2. **Generate AI Survey**: On the meeting detail page, click "Generate AI Survey".
-3. **Facilitator Brief**: Once surveys are analyzed, click "View Facilitator Brief".
-4. **Live Session**: Click "Start Live Session" to enter the intelligence-monitored meeting.
-5. **Post-Mortem**: End the live session to see the AI post-mortem report.
+AI features require `ANTHROPIC_API_KEY`. Without it, MockAI provides realistic fallback data.
+
+## Common Tasks
+
+| Task | Command |
+|------|---------|
+| Run backend tests | `cd backend && pytest` |
+| Lint backend | `cd backend && ruff check .` |
+| Type-check backend | `cd backend && mypy .` |
+| Build frontend | `npm run build` |
+| Create migration | `cd backend && alembic revision --autogenerate -m "desc"` |
+| Run migration | `cd backend && alembic upgrade head` |
