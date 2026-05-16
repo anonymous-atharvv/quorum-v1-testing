@@ -1,0 +1,118 @@
+! import asyncio
+! import logging
+! import uuid
+! from datetime import UTC, datetime
+  
+! from sqlalchemy import select
+  
+! from app.core.database import async_session_factory
+! from app.models.models import Decision, GroupIntelligenceProfile
+! from app.workers.celery_app import celery_app
+  
+! logger = logging.getLogger(__name__)
+  
+  
+! @celery_app.task(bind=True, max_retries=3)
+! def run_pattern_detection_task(self, org_id: str | None = None):
+!     """Weekly pattern detection across all orgs (or a single org)."""
+!     logger.info("Running pattern detection for org %s", org_id or "ALL")
+  
+!     async def _run():
+!         async with async_session_factory() as db:
+!             if org_id:
+!                 org_ids = [uuid.UUID(org_id)]
+!             else:
+!                 from app.models.models import Organization
+  
+!                 orgs_q = await db.execute(select(Organization.id))
+!                 org_ids = [row[0] for row in orgs_q.all()]
+  
+!             results = []
+!             for oid in org_ids:
+!                 decisions_q = await db.execute(select(Decision).where(Decision.org_id == oid))
+!                 decisions = decisions_q.scalars().all()
+  
+!                 profile_q = await db.execute(
+!                     select(GroupIntelligenceProfile).where(GroupIntelligenceProfile.org_id == oid)
+!                 )
+!                 profile = profile_q.scalar_one_or_none()
+  
+!                 if len(decisions) >= 5:
+!                     from app.intelligence.agents.pattern_detector import compute_decision_statistics
+  
+!                     stats = compute_decision_statistics([d.__dict__ for d in decisions])
+!                     logger.info("Org %s: %d decisions, stats=%s", oid, len(decisions), stats)
+!                     results.append({"org_id": str(oid), "decisions": len(decisions)})
+!                 else:
+!                     results.append(
+!                         {"org_id": str(oid), "decisions": len(decisions), "skipped": True}
+!                     )
+  
+!             return {"status": "completed", "orgs_processed": len(results), "results": results}
+  
+!     return asyncio.run(_run())
+  
+  
+! @celery_app.task(bind=True, max_retries=3)
+! def run_outcome_check_in_task(self, decision_id: str | None = None):
+!     """Daily check: find due check-ins and process them."""
+!     logger.info("Running outcome check-in for decision %s", decision_id or "ALL")
+  
+!     async def _run():
+!         async with async_session_factory() as db:
+!             now = datetime.now(UTC)
+  
+!             if decision_id:
+!                 decisions_q = await db.execute(
+!                     select(Decision).where(Decision.id == uuid.UUID(decision_id))
+!                 )
+!                 decisions = (
+!                     [decisions_q.scalar_one_or_none()] if decisions_q.scalar_one_or_none() else []
+!                 )
+!             else:
+!                 decisions_q = await db.execute(
+!                     select(Decision).where(
+!                         ((Decision.check_in_30d_at <= now) & (Decision.check_in_30d_sent == False))
+!                         | (
+!                             (Decision.check_in_90d_at <= now)
+!                             & (Decision.check_in_90d_sent == False)
+!                         )
+!                         | (
+!                             (Decision.check_in_180d_at <= now)
+!                             & (Decision.check_in_180d_sent == False)
+!                         )
+!                     )
+!                 )
+!                 decisions = decisions_q.scalars().all()
+  
+!             due_count = 0
+!             for decision in decisions:
+!                 due_count += 1
+!                 logger.info("Due check-in for decision %s", decision.id)
+  
+!             return {"status": "completed", "due_checkins": due_count}
+  
+!     return asyncio.run(_run())
+  
+  
+! @celery_app.task(bind=True, max_retries=3)
+! def cleanup_expired_data_task(self):
+!     """Daily cleanup of expired meeting data and audio recordings."""
+!     logger.info("Running expired data cleanup")
+  
+!     async def _run():
+!         async with async_session_factory() as db:
+!             cutoff = datetime.now(UTC)
+!             from app.models.models import LiveMeetingSession
+  
+!             expired_q = await db.execute(
+!                 select(LiveMeetingSession).where(
+!                     LiveMeetingSession.ended_at.isnot(None),
+!                     LiveMeetingSession.ended_at < cutoff,
+!                 )
+!             )
+!             expired = expired_q.scalars().all()
+  
+!             return {"status": "completed", "expired_sessions": len(expired)}
+  
+!     return asyncio.run(_run())

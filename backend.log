@@ -1,0 +1,58 @@
+INFO:     Will watch for changes in these directories: ['/home/elliot/startup/quorum-web/backend']
+Traceback (most recent call last):
+  File "/home/elliot/startup/quorum-web/backend/venv/bin/uvicorn", line 8, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/elliot/startup/quorum-web/backend/venv/lib/python3.13/site-packages/click/core.py", line 1514, in __call__
+    return self.main(*args, **kwargs)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/elliot/startup/quorum-web/backend/venv/lib/python3.13/site-packages/click/core.py", line 1435, in main
+    rv = self.invoke(ctx)
+  File "/home/elliot/startup/quorum-web/backend/venv/lib/python3.13/site-packages/click/core.py", line 1298, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/elliot/startup/quorum-web/backend/venv/lib/python3.13/site-packages/click/core.py", line 853, in invoke
+    return callback(*args, **kwargs)
+  File "/home/elliot/startup/quorum-web/backend/venv/lib/python3.13/site-packages/uvicorn/main.py", line 441, in main
+    run(
+    ~~~^
+        app,
+        ^^^^
+    ...<48 lines>...
+        reset_contextvars=reset_contextvars,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/elliot/startup/quorum-web/backend/venv/lib/python3.13/site-packages/uvicorn/main.py", line 609, in run
+    config.load_app()
+    ~~~~~~~~~~~~~~~^^
+  File "/home/elliot/startup/quorum-web/backend/venv/lib/python3.13/site-packages/uvicorn/config.py", line 415, in load_app
+    return import_from_string(self.app)
+  File "/home/elliot/startup/quorum-web/backend/venv/lib/python3.13/site-packages/uvicorn/importer.py", line 22, in import_from_string
+    raise exc from None
+  File "/home/elliot/startup/quorum-web/backend/venv/lib/python3.13/site-packages/uvicorn/importer.py", line 19, in import_from_string
+    module = importlib.import_module(module_str)
+  File "/usr/lib/python3.13/importlib/__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 1026, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/home/elliot/startup/quorum-web/backend/app/main.py", line 13, in <module>
+    from app.api.routers import (
+    ...<12 lines>...
+    )
+  File "/home/elliot/startup/quorum-web/backend/app/api/routers/__init__.py", line 1, in <module>
+    from app.api.routers import (
+    ...<12 lines>...
+    )
+  File "/home/elliot/startup/quorum-web/backend/app/api/routers/prompts.py", line 11, in <module>
+    from app.services.prompt_service import PROMPT_TYPES, prompt_service
+  File "/home/elliot/startup/quorum-web/backend/app/services/__init__.py", line 4, in <module>
+    from app.services.intelligence_service import intelligence_service
+  File "/home/elliot/startup/quorum-web/backend/app/services/intelligence_service.py", line 2, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'

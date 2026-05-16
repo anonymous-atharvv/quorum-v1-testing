@@ -1,0 +1,161 @@
+
+> quorum-web@0.1.0 dev
+> next dev
+
+  ▲ Next.js 14.2.35
+  - Local:        http://localhost:3000
+  - Environments: .env.local
+
+ ✓ Starting...
+ ✓ Ready in 1868ms
+ ⚠ ./node_modules/@auth0/nextjs-auth0/dist/utils/dpopUtils.js
+Critical dependency: the request of a dependency is an expression
+
+Import trace for requested module:
+./node_modules/@auth0/nextjs-auth0/dist/utils/dpopUtils.js
+./node_modules/@auth0/nextjs-auth0/dist/server/auth-client.js
+./node_modules/@auth0/nextjs-auth0/dist/server/client.js
+./node_modules/@auth0/nextjs-auth0/dist/server/index.js
+./src/lib/auth0.ts
+WARNING: Not all required options were provided when creating an instance of Auth0Client. Ensure to provide all missing options, either by passing it to the Auth0Client constructor, or by setting the corresponding environment variable.
+Missing: clientId: Set AUTH0_CLIENT_ID env var or pass clientId in options
+Missing: clientAuthentication: Set either AUTH0_CLIENT_SECRET env var or AUTH0_CLIENT_ASSERTION_SIGNING_KEY env var, or pass clientSecret or clientAssertionSigningKey in options
+ ○ Compiling /src/middleware ...
+ ⚠ ./node_modules/@auth0/nextjs-auth0/dist/utils/dpopUtils.js
+Critical dependency: the request of a dependency is an expression
+
+Import trace for requested module:
+./node_modules/@auth0/nextjs-auth0/dist/utils/dpopUtils.js
+./node_modules/@auth0/nextjs-auth0/dist/server/auth-client.js
+./node_modules/@auth0/nextjs-auth0/dist/server/client.js
+./node_modules/@auth0/nextjs-auth0/dist/server/index.js
+./src/lib/auth0.ts
+ ⚠ ./node_modules/@auth0/nextjs-auth0/dist/utils/dpopUtils.js
+Critical dependency: the request of a dependency is an expression
+
+Import trace for requested module:
+./node_modules/@auth0/nextjs-auth0/dist/utils/dpopUtils.js
+./node_modules/@auth0/nextjs-auth0/dist/server/auth-client.js
+./node_modules/@auth0/nextjs-auth0/dist/server/client.js
+./node_modules/@auth0/nextjs-auth0/dist/server/index.js
+./src/lib/auth0.ts
+ GET / 200 in 2684ms
+ ⚠ ./node_modules/@auth0/nextjs-auth0/dist/utils/dpopUtils.js
+Critical dependency: the request of a dependency is an expression
+
+Import trace for requested module:
+./node_modules/@auth0/nextjs-auth0/dist/utils/dpopUtils.js
+./node_modules/@auth0/nextjs-auth0/dist/server/auth-client.js
+./node_modules/@auth0/nextjs-auth0/dist/server/client.js
+./node_modules/@auth0/nextjs-auth0/dist/server/index.js
+./src/lib/auth0.ts
+ ⚠ ./node_modules/@auth0/nextjs-auth0/dist/utils/dpopUtils.js
+Critical dependency: the request of a dependency is an expression
+
+Import trace for requested module:
+./node_modules/@auth0/nextjs-auth0/dist/utils/dpopUtils.js
+./node_modules/@auth0/nextjs-auth0/dist/server/auth-client.js
+./node_modules/@auth0/nextjs-auth0/dist/server/client.js
+./node_modules/@auth0/nextjs-auth0/dist/server/index.js
+./src/lib/auth0.ts
+ ⚠ ./node_modules/@auth0/nextjs-auth0/dist/utils/dpopUtils.js
+Critical dependency: the request of a dependency is an expression
+
+Import trace for requested module:
+./node_modules/@auth0/nextjs-auth0/dist/utils/dpopUtils.js
+./node_modules/@auth0/nextjs-auth0/dist/server/auth-client.js
+./node_modules/@auth0/nextjs-auth0/dist/server/client.js
+./node_modules/@auth0/nextjs-auth0/dist/server/index.js
+./src/lib/auth0.ts
+ ⚠ ./node_modules/@auth0/nextjs-auth0/dist/utils/dpopUtils.js
+Critical dependency: the request of a dependency is an expression
+
+Import trace for requested module:
+./node_modules/@auth0/nextjs-auth0/dist/utils/dpopUtils.js
+./node_modules/@auth0/nextjs-auth0/dist/server/auth-client.js
+./node_modules/@auth0/nextjs-auth0/dist/server/client.js
+./node_modules/@auth0/nextjs-auth0/dist/server/index.js
+./src/lib/auth0.ts
+ ⚠ ./node_modules/@auth0/nextjs-auth0/dist/utils/dpopUtils.js
+Critical dependency: the request of a dependency is an expression
+
+Import trace for requested module:
+./node_modules/@auth0/nextjs-auth0/dist/utils/dpopUtils.js
+./node_modules/@auth0/nextjs-auth0/dist/server/auth-client.js
+./node_modules/@auth0/nextjs-auth0/dist/server/client.js
+./node_modules/@auth0/nextjs-auth0/dist/server/index.js
+./src/lib/auth0.ts
+ GET /dashboard 200 in 1203ms
+ ⚠ ./node_modules/@auth0/nextjs-auth0/dist/utils/dpopUtils.js
+Critical dependency: the request of a dependency is an expression
+
+Import trace for requested module:
+./node_modules/@auth0/nextjs-auth0/dist/utils/dpopUtils.js
+./node_modules/@auth0/nextjs-auth0/dist/server/auth-client.js
+./node_modules/@auth0/nextjs-auth0/dist/server/client.js
+./node_modules/@auth0/nextjs-auth0/dist/server/index.js
+./src/lib/auth0.ts
+ ⚠ ./node_modules/@auth0/nextjs-auth0/dist/utils/dpopUtils.js
+Critical dependency: the request of a dependency is an expression
+
+Import trace for requested module:
+./node_modules/@auth0/nextjs-auth0/dist/utils/dpopUtils.js
+./node_modules/@auth0/nextjs-auth0/dist/server/auth-client.js
+./node_modules/@auth0/nextjs-auth0/dist/server/client.js
+./node_modules/@auth0/nextjs-auth0/dist/server/index.js
+./src/lib/auth0.ts
+ ⚠ ./node_modules/@auth0/nextjs-auth0/dist/utils/dpopUtils.js
+Critical dependency: the request of a dependency is an expression
+
+Import trace for requested module:
+./node_modules/@auth0/nextjs-auth0/dist/utils/dpopUtils.js
+./node_modules/@auth0/nextjs-auth0/dist/server/auth-client.js
+./node_modules/@auth0/nextjs-auth0/dist/server/client.js
+./node_modules/@auth0/nextjs-auth0/dist/server/index.js
+./src/lib/auth0.ts
+ ⚠ ./node_modules/@auth0/nextjs-auth0/dist/utils/dpopUtils.js
+Critical dependency: the request of a dependency is an expression
+
+Import trace for requested module:
+./node_modules/@auth0/nextjs-auth0/dist/utils/dpopUtils.js
+./node_modules/@auth0/nextjs-auth0/dist/server/auth-client.js
+./node_modules/@auth0/nextjs-auth0/dist/server/client.js
+./node_modules/@auth0/nextjs-auth0/dist/server/index.js
+./src/lib/auth0.ts
+ ⚠ ./node_modules/@auth0/nextjs-auth0/dist/utils/dpopUtils.js
+Critical dependency: the request of a dependency is an expression
+
+Import trace for requested module:
+./node_modules/@auth0/nextjs-auth0/dist/utils/dpopUtils.js
+./node_modules/@auth0/nextjs-auth0/dist/server/auth-client.js
+./node_modules/@auth0/nextjs-auth0/dist/server/client.js
+./node_modules/@auth0/nextjs-auth0/dist/server/index.js
+./src/lib/auth0.ts
+ ⚠ ./node_modules/@auth0/nextjs-auth0/dist/utils/dpopUtils.js
+Critical dependency: the request of a dependency is an expression
+
+Import trace for requested module:
+./node_modules/@auth0/nextjs-auth0/dist/utils/dpopUtils.js
+./node_modules/@auth0/nextjs-auth0/dist/server/auth-client.js
+./node_modules/@auth0/nextjs-auth0/dist/server/client.js
+./node_modules/@auth0/nextjs-auth0/dist/server/index.js
+./src/lib/auth0.ts
+ ⚠ ./node_modules/@auth0/nextjs-auth0/dist/utils/dpopUtils.js
+Critical dependency: the request of a dependency is an expression
+
+Import trace for requested module:
+./node_modules/@auth0/nextjs-auth0/dist/utils/dpopUtils.js
+./node_modules/@auth0/nextjs-auth0/dist/server/auth-client.js
+./node_modules/@auth0/nextjs-auth0/dist/server/client.js
+./node_modules/@auth0/nextjs-auth0/dist/server/index.js
+./src/lib/auth0.ts
+ ⚠ ./node_modules/@auth0/nextjs-auth0/dist/utils/dpopUtils.js
+Critical dependency: the request of a dependency is an expression
+
+Import trace for requested module:
+./node_modules/@auth0/nextjs-auth0/dist/utils/dpopUtils.js
+./node_modules/@auth0/nextjs-auth0/dist/server/auth-client.js
+./node_modules/@auth0/nextjs-auth0/dist/server/client.js
+./node_modules/@auth0/nextjs-auth0/dist/server/index.js
+./src/lib/auth0.ts
+[?25h
