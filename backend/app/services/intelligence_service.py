@@ -143,6 +143,38 @@ class IntelligenceService:
             ),
         }
 
+    async def get_domain_intelligence(self, org_id: UUID, domain: str, db: AsyncSession) -> dict:
+        """Get domain-specific intelligence (e.g., engineering, product)."""
+        result = await db.execute(
+            select(GroupIntelligenceProfile).where(GroupIntelligenceProfile.org_id == org_id)
+        )
+        profile = result.scalar_one_or_none()
+
+        domain_acc = profile.domain_accuracy.get(domain, None) if profile and profile.domain_accuracy else None
+
+        if domain_acc is None:
+            accuracy_q = await db.execute(
+                select(func.avg(DecisionOutcome.prediction_accuracy_score))
+                .join(Decision, Decision.id == DecisionOutcome.decision_id)
+                .where(Decision.org_id == org_id, Decision.domain == domain)
+            )
+            avg_acc = accuracy_q.scalar()
+            if avg_acc is not None:
+                domain_acc = round(float(avg_acc) * 100, 1)
+
+        outcomes_q = await db.execute(
+            select(func.count(DecisionOutcome.id))
+            .join(Decision, Decision.id == DecisionOutcome.decision_id)
+            .where(Decision.org_id == org_id, Decision.domain == domain)
+        )
+        decisions_tracked = outcomes_q.scalar() or 0
+
+        return {
+            "domain": domain,
+            "decision_count": decisions_tracked,
+            "average_accuracy": domain_acc,
+        }
+
     async def get_pre_meeting_alerts(self, org_id: UUID, meeting_id: UUID, db: AsyncSession) -> list[dict]:
         """Get warnings for an upcoming meeting based on org-level patterns."""
         profile = await self.get_profile(org_id, db)

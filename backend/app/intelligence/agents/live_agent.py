@@ -103,7 +103,7 @@ def groupthink_precheck(
     Triggers when: (1) >8 min elapsed, (2) meaningful pre-survey tension exists,
     and (3) rapid consensus signals detected in recent transcript.
     """
-    if elapsed_seconds < 480:
+    if elapsed_seconds < 300:
         return False
     if not tension_areas:
         return False

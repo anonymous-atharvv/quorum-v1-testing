@@ -50,7 +50,7 @@ async def _fetch_jwks() -> dict[str, dict[str, Any]]:
             response = await client.get(settings.AUTH0_JWKS_URL)
             response.raise_for_status()
             payload = response.json()
-        except Exception:
+        except (httpx.HTTPStatusError, httpx.RequestError):
             if _jwks_cache:
                 logger = __import__("logging").getLogger(__name__)
                 logger.warning("JWKS fetch failed, serving stale cache")

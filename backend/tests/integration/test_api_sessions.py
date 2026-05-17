@@ -6,11 +6,16 @@ import pytest
 class TestSessionsAPI:
     @pytest.mark.asyncio
     async def test_get_session_summary(self, client, auth_headers, meeting, db_session):
+        from datetime import timedelta
+
+        from app.core.security import utc_now
         from app.models.models import LiveMeetingSession, MeetingStatus
 
         meeting.status = MeetingStatus.LIVE
+        meeting.live_session_started_at = utc_now() - timedelta(minutes=20)
         session = LiveMeetingSession(
             meeting_id=meeting.id,
+            started_at=meeting.live_session_started_at,
             speaking_distribution={},
             hippo_events=[],
             total_seconds=1200,

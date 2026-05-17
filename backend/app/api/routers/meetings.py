@@ -282,8 +282,12 @@ async def end_meeting(
     session = session_q.scalar_one_or_none()
     if session and session.ended_at is None:
         session.ended_at = utc_now()
-        if meeting.live_session_started_at:
-            delta = session.ended_at - meeting.live_session_started_at
+        start_at = meeting.live_session_started_at or session.started_at
+        if start_at:
+            if start_at.tzinfo is None:
+                from datetime import UTC
+                start_at = start_at.replace(tzinfo=UTC)
+            delta = session.ended_at - start_at
             session.total_seconds = max(int(delta.total_seconds()), 0)
 
     await db.commit()

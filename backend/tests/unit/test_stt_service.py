@@ -40,7 +40,8 @@ class TestMeetingStreamProcessor:
             assert msp.speaking_seconds["hash1"] == 10
             assert msp.total_seconds == 10
             assert msp.chunk_index == 1
-            mock_ws.broadcast.assert_called_once()
+            # One for transcript_chunk, one for speaking_update
+            assert mock_ws.broadcast.call_count == 2
 
     @pytest.mark.asyncio
     async def test_end_sets_inactive(self):

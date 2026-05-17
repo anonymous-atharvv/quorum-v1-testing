@@ -84,6 +84,9 @@ async def start_session(
         select(LiveMeetingSession).where(LiveMeetingSession.meeting_id == meeting_id)
     )
     session = session_q.scalar_one_or_none()
+    if session:
+        # Debugging: check total_seconds
+        logger.info(f"Session end summary: total_seconds={session.total_seconds}")
     if not session:
         session = LiveMeetingSession(meeting_id=meeting_id)
         db.add(session)
@@ -114,6 +117,7 @@ async def end_session(
     # Reuse the end_meeting logic but return the summary schema
     meeting_response = await end_meeting(meeting_id, current_user, db)
 
+    # Re-fetch session after end_meeting might have updated total_seconds
     session_q = await db.execute(
         select(LiveMeetingSession).where(LiveMeetingSession.meeting_id == meeting_id)
     )
@@ -137,6 +141,9 @@ async def end_session(
             },
         },
     )
+
+    if session:
+        await db.refresh(session)
 
     return SessionSummaryResponse(
         session_id=session.id if session else uuid4(),

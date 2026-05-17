@@ -28,6 +28,8 @@ class MeetingStreamProcessor:
         self._eval_task: asyncio.Task | None = None
 
     async def start(self):
+        if self._eval_task and not self._eval_task.done():
+            return
         self.session_active = True
         self._eval_task = asyncio.create_task(self._intelligence_evaluation_loop())
 
