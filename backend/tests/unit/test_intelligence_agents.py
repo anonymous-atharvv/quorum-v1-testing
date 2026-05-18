@@ -241,9 +241,7 @@ class TestLiveAgent:
         from app.intelligence.agents.live_agent import LiveEvaluationOutput
 
         mock_llm = MagicMock()
-        mock_chat = MagicMock()
-        mock_completions = MagicMock()
-        mock_completions.create = AsyncMock(
+        mock_llm.messages.create = AsyncMock(
             return_value=LiveEvaluationOutput(
                 action="intervene",
                 type="groupthink",
@@ -253,8 +251,6 @@ class TestLiveAgent:
                 reasoning="Rapid consensus detected",
             )
         )
-        mock_llm.chat = mock_chat
-        mock_llm.chat.completions = mock_completions
         agent = LiveIntelligenceAgent(mock_llm)
         tension = {"tension_areas": [{"tension_score": 0.5}]}
         buf = deque(
@@ -421,8 +417,10 @@ class TestSurveyDesignerAgent:
 
     @pytest.mark.asyncio
     async def test_generate_raises_after_all_retries(self):
+        from app.core.circuit_breaker import llm_circuit_breaker
         from app.intelligence.agents.survey_designer import SurveyDesignerAgent
 
+        llm_circuit_breaker.reset()
         mock_llm = MagicMock()
         mock_llm.messages.create = AsyncMock(side_effect=Exception("Persistent error"))
         with pytest.raises(Exception, match="Persistent error"):

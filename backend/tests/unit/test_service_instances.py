@@ -268,7 +268,7 @@ class TestWebSocketManager:
         msp._eval_task = None
         with patch("app.services.stt_service.ws_manager"):
             with patch("asyncio.create_task") as mock_task:
-                await msp.start_intelligence_evaluation()
+                await msp.start()
                 mock_task.assert_called_once()
 
     @pytest.mark.asyncio
@@ -277,10 +277,11 @@ class TestWebSocketManager:
 
         msp = MeetingStreamProcessor("s1", "m1")
         existing_task = MagicMock()
+        existing_task.done.return_value = False
         msp._eval_task = existing_task
         with patch("app.services.stt_service.ws_manager"):
             with patch("asyncio.create_task") as mock_task:
-                await msp.start_intelligence_evaluation()
+                await msp.start()
                 assert msp._eval_task is existing_task
                 mock_task.assert_not_called()
 

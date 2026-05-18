@@ -1,6 +1,7 @@
 import time
 from unittest.mock import AsyncMock, MagicMock, patch
 
+import httpx
 import pytest
 
 from app.core.token_verifier import (
@@ -118,48 +119,46 @@ class TestFetchJWKS:
 
     @pytest.mark.asyncio
     async def test_fetch_jwks_error(self):
-        with patch("httpx.AsyncClient") as mock_client:
-            mock_instance = MagicMock()
-            mock_instance.__aenter__.return_value.get = AsyncMock(
-                side_effect=Exception("network error")
-            )
-            mock_client.return_value = mock_instance
+        with patch("app.core.token_verifier._get_jwks_client") as mock_get_client:
+            mock_client = AsyncMock()
+            mock_client.get.side_effect = httpx.RequestError("network error")
+            mock_get_client.return_value = mock_client
             with pytest.raises(TokenValidationError, match="Unable to fetch"):
                 await _fetch_jwks()
 
     @pytest.mark.asyncio
     async def test_fetch_jwks_no_keys(self):
-        with patch("httpx.AsyncClient") as mock_client:
+        with patch("app.core.token_verifier._get_jwks_client") as mock_get_client:
+            mock_client = AsyncMock()
             mock_response = MagicMock()
             mock_response.raise_for_status = MagicMock()
             mock_response.json = MagicMock(return_value={"keys": []})
-            mock_instance = MagicMock()
-            mock_instance.__aenter__.return_value.get = AsyncMock(return_value=mock_response)
-            mock_client.return_value = mock_instance
+            mock_client.get.return_value = mock_response
+            mock_get_client.return_value = mock_client
             with pytest.raises(TokenValidationError, match="No usable keys"):
                 await _fetch_jwks()
 
     @pytest.mark.asyncio
     async def test_fetch_jwks_invalid_format(self):
-        with patch("httpx.AsyncClient") as mock_client:
+        with patch("app.core.token_verifier._get_jwks_client") as mock_get_client:
+            mock_client = AsyncMock()
             mock_response = MagicMock()
             mock_response.raise_for_status = MagicMock()
             mock_response.json = MagicMock(return_value={"keys": "not_a_list"})
-            mock_instance = MagicMock()
-            mock_instance.__aenter__.return_value.get = AsyncMock(return_value=mock_response)
-            mock_client.return_value = mock_instance
+            mock_client.get.return_value = mock_response
+            mock_get_client.return_value = mock_client
             with pytest.raises(TokenValidationError, match="Invalid Auth0 JWKS"):
                 await _fetch_jwks()
 
     @pytest.mark.asyncio
     async def test_fetch_jwks_success(self):
-        with patch("httpx.AsyncClient") as mock_client:
+        with patch("app.core.token_verifier._get_jwks_client") as mock_get_client:
+            mock_client = AsyncMock()
             mock_response = MagicMock()
             mock_response.raise_for_status = MagicMock()
             mock_response.json = MagicMock(return_value={"keys": [{"kid": "key1", "kty": "RSA"}]})
-            mock_instance = MagicMock()
-            mock_instance.__aenter__.return_value.get = AsyncMock(return_value=mock_response)
-            mock_client.return_value = mock_instance
+            mock_client.get.return_value = mock_response
+            mock_get_client.return_value = mock_client
             result = await _fetch_jwks()
             assert "key1" in result
             assert result["key1"]["kty"] == "RSA"

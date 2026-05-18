@@ -28,6 +28,11 @@ class CircuitBreaker:
         self.last_failure_time: float | None = None
         self.state: str = "CLOSED"  # CLOSED, OPEN, HALF-OPEN
 
+    def reset(self):
+        self.failures = 0
+        self.state = "CLOSED"
+        self.last_failure_time = None
+
     def __call__(self, func: Callable[..., Any]) -> Callable[..., Any]:
         @wraps(func)
         async def wrapper(*args: Any, **kwargs: Any) -> Any:
